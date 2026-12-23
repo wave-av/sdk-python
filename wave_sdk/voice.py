@@ -1,4 +1,4 @@
-"""WAVE SDK - Voice API. Text-to-speech synthesis and voice cloning."""
+"""WAVE SDK - Voice API. Text-to-speech synthesis. Voice cloning is currently unavailable."""
 from __future__ import annotations
 
 import time
@@ -31,7 +31,12 @@ class VoiceAPI:
     def get_synthesis(self, synthesis_id: str) -> SynthesisResult: return SynthesisResult(**self._client.get(f"{self._base}/syntheses/{synthesis_id}"))
     def list_syntheses(self, **params: Any) -> dict: return self._client.get(f"{self._base}/syntheses", params={k: v for k, v in params.items() if v is not None})
     def estimate_cost(self, text: str, voice_id: str) -> dict: return self._client.post(f"{self._base}/estimate", json={"text": text, "voice_id": voice_id})
-    def clone_voice(self, name: str, sample_urls: list[str], **kwargs: Any) -> VoiceCloneJob: return VoiceCloneJob(**self._client.post(f"{self._base}/clone", json={"name": name, "sample_urls": sample_urls, **kwargs}))
+    def clone_voice(self, name: str, sample_urls: list[str], **kwargs: Any) -> VoiceCloneJob:
+        """Currently unavailable: the API refuses every call with 403 VOICE_CLONE_CONSENT_REQUIRED.
+
+        No voice is created. Stock voices still work: see list_voices().
+        """
+        return VoiceCloneJob(**self._client.post(f"{self._base}/clone", json={"name": name, "sample_urls": sample_urls, **kwargs}))
     def get_clone_job(self, job_id: str) -> VoiceCloneJob: return VoiceCloneJob(**self._client.get(f"{self._base}/clone/{job_id}"))
     def list_clone_jobs(self, **params: Any) -> dict: return self._client.get(f"{self._base}/clone", params={k: v for k, v in params.items() if v is not None})
     def cancel_clone_job(self, job_id: str) -> None: self._client.post(f"{self._base}/clone/{job_id}/cancel")

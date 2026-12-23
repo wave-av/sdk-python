@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Changed
+
+- **Voice cloning is documented as unavailable.** The API refuses every clone call with 403
+  `VOICE_CLONE_CONSENT_REQUIRED`: no voice is created. The clone methods and
+  models are unchanged; only docstrings changed.
+
 ## [2.2.0] - 2026-09-06
 
 ### Added
